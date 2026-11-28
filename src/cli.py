@@ -1,0 +1,139 @@
+import typer
+from rich.console import Console, Group
+from rich.panel import Panel
+from rich.table import Table
+from rich.text import Text
+
+from models import User
+
+app = typer.Typer(help="Password Manager CLI Application")
+console = Console()
+
+
+@app.command()
+def init():
+    """Initialize the password vault"""
+    users = []
+    username = typer.prompt("Enter your username")
+    if username in users:
+        typer.echo("Username already exists. Please choose a different username.")
+        raise typer.Exit()
+    password = typer.prompt("Enter your Vault password", hide_input=True)
+    user = User(username, password)
+    users.append(username)
+
+
+@app.command()
+def menu():
+    menu_text = Text()
+
+    menu_text.append("Welcome to the Password Manager CLI!\n\n", style="bold cyan")
+    menu_text.append("Please choose an option:\n\n")
+
+    menu_text.append("1. Add a new password\n")
+    menu_text.append("2. Get a password\n")
+    menu_text.append("3. Remove a password\n")
+    menu_text.append("4. Edit an existing password\n")
+    menu_text.append("5. Generate a new random password\n")
+    menu_text.append("6. Export passwords\n")
+    menu_text.append("7. Exit\n")
+
+    panel = Panel(
+        menu_text,
+        title="Available Commands",
+        title_align="left",
+        border_style="magenta",
+        padding=(1, 2),
+    )
+
+    console.print(panel)
+
+
+@app.command()
+def add():
+    """Add a new password to the vault"""
+
+
+@app.command()
+def get():
+    """Get a password from the vault"""
+
+
+@app.command()
+def remove():
+    """Remove a password from the vault"""
+
+
+@app.command()
+def edit():
+    """Edit an existing password in the vault"""
+
+
+@app.command()
+def help():
+    """Display help information for the CLI application"""
+
+    subcommand_dict = {
+        "init": "Initialize the password vault",
+        "menu": "Display the main menu",
+        "get": "Get a password",
+        "add": "Add a new password",
+        "edit": "Edit an existing password",
+        "remove": "Remove a password",
+        "gen": "Generate a new password",
+        "export": "Export passwords",
+    }
+    flags_dict = {
+        "--help": "to get help for a command",
+    }
+    table_commands = Table(
+        title=None,
+        show_header=False,
+        header_style="bold magenta",
+        padding=(0, 2),
+        box=None,
+        expand=True,
+    )
+    table_flags = Table(
+        title=None,
+        show_header=False,
+        header_style="bold magenta",
+        padding=(0, 2),
+        box=None,
+        expand=True,
+    )
+    table_flags.add_column("Flag", style="bold red", width=15)
+    table_flags.add_column("Description")
+    table_commands.add_column("Command", style="bold red", width=18)
+    table_commands.add_column("Description")
+
+    for sub_command, description in subcommand_dict.items():
+        table_commands.add_row(f"[bold red]{sub_command}[/bold red]", description)
+    for flag, description in flags_dict.items():
+        table_flags.add_row(f"[bold red]{flag}[/bold red]", description)
+    panel = Panel(
+        Group(
+            Text("Commands", style="bold cyan"),
+            table_commands,
+            Text("Flags", style="bold cyan"),
+            table_flags,
+        ),
+        title="Available Commands",
+        title_align="left",
+        border_style="magenta",
+        padding=(1, 2),
+    )
+
+    console.print(panel)
+
+    print("""Usage: 
+        vault [command] [flags]""")
+
+
+@app.command()
+def gen():
+    """Generate a new random password"""
+
+
+if __name__ == "__main__":
+    app()
