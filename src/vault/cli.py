@@ -4,9 +4,9 @@ from rich.panel import Panel
 from rich.table import Table
 from rich.text import Text
 
-from models import User
+from .models import User
 
-app = typer.Typer(help="Password Manager CLI Application")
+app = typer.Typer(help="Vault - Password Manager CLI Application")
 console = Console()
 
 
@@ -29,14 +29,14 @@ def menu():
 
     menu_text.append("Welcome to the Password Manager CLI!\n\n", style="bold cyan")
     menu_text.append("Please choose an option:\n\n")
-
     menu_text.append("1. Add a new password\n")
     menu_text.append("2. Get a password\n")
     menu_text.append("3. Remove a password\n")
     menu_text.append("4. Edit an existing password\n")
     menu_text.append("5. Generate a new random password\n")
-    menu_text.append("6. Export passwords\n")
-    menu_text.append("7. Exit\n")
+    menu_text.append("6. List all stored passwords\n")
+    menu_text.append("7. Export passwords\n")
+    menu_text.append("8. Exit\n")
 
     panel = Panel(
         menu_text,
@@ -75,9 +75,9 @@ def help():
 
     subcommand_dict = {
         "init": "Initialize the password vault",
-        "menu": "Display the main menu",
         "get": "Get a password",
         "add": "Add a new password",
+        "list": "List all stored passwords",
         "edit": "Edit an existing password",
         "remove": "Remove a password",
         "gen": "Generate a new password",

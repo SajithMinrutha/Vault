@@ -6,6 +6,16 @@ class Manager:
         pass
 
     def set_password(self):
+
+        pass
+
+    def list_passwords(self):
+        pass
+
+    def export_passwords(self):
+        pass
+
+    def edit_password(self):
         pass
 
     def remove_password(self):

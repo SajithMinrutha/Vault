@@ -13,7 +13,10 @@ dependencies = [
 ]
 
 [project.scripts]
-password-manager = "password_manager:main"
+vault = "vault.cli:app"
+
+[tool.uv.build-backend]
+module-name = "vault"
 
 [build-system]
 requires = ["uv_build>=0.13.10,<0.14.0"]
