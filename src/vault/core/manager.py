@@ -1,3 +1,6 @@
+from .generator import generate
+
+
 class Manager:
     def __init__(self):
         pass
@@ -21,8 +24,9 @@ class Manager:
     def remove_password(self):
         pass
 
-    def generate_password(self):
-        pass
+    @staticmethod
+    def generate_password():
+        print(generate())
 
     def copy_password_to_clipboard(self):
         pass

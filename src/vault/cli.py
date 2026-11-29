@@ -4,6 +4,7 @@ from rich.panel import Panel
 from rich.table import Table
 from rich.text import Text
 
+from .core import handle_menu_input
 from .models import User
 
 app = typer.Typer(help="Vault - Password Manager CLI Application")
@@ -46,7 +47,12 @@ def menu():
         padding=(1, 2),
     )
 
-    console.print(panel)
+    while True:
+        console.clear()
+        console.print(panel)
+        user_input = typer.prompt("", type=int)
+        handle_menu_input(user_input)
+        input("\nPress any key to return to the menu...")
 
 
 @app.command()

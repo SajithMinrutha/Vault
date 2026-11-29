@@ -12,7 +12,4 @@ def generate():
             and sum(c.isdigit() for c in password) >= 3
         ):
             break
-    return password
-
-
-print(generate())
+        return password
