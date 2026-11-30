@@ -1,3 +1,5 @@
+from vault.database import create_credential
+
 from .generator import generate
 
 
@@ -5,28 +7,35 @@ class Manager:
     def __init__(self):
         pass
 
-    def get_password(self):
+    @staticmethod
+    def get_password():
         pass
 
-    def set_password(self):
+    @staticmethod
+    def set_password(website, user_name, password):
 
+        create_credential(website, user_name, password)
+
+    @staticmethod
+    def list_passwords():
         pass
 
-    def list_passwords(self):
+    @staticmethod
+    def export_passwords():
         pass
 
-    def export_passwords(self):
+    @staticmethod
+    def edit_password():
         pass
 
-    def edit_password(self):
-        pass
-
-    def remove_password(self):
+    @staticmethod
+    def remove_password():
         pass
 
     @staticmethod
     def generate_password():
         print(generate())
 
-    def copy_password_to_clipboard(self):
+    @staticmethod
+    def copy_password_to_clipboard():
         pass

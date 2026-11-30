@@ -16,9 +16,3 @@ class Vault:
 
     def set_vault_password(self, password: str):
         print(f"set vault password here{password}")
-
-    def lock_vault(self):
-        pass
-
-    def unlock_vault(self):
-        pass
