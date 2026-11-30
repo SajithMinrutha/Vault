@@ -5,7 +5,7 @@ from rich.table import Table
 from rich.text import Text
 
 from .core import handle_menu_input
-from .models import User
+from .database import create_user, init_db
 
 app = typer.Typer(help="Vault - Password Manager CLI Application")
 console = Console()
@@ -14,20 +14,19 @@ console = Console()
 @app.command()
 def init():
     """Initialize the password vault"""
-    users = []
-    username = typer.prompt("Enter your username")
-    if username in users:
+    init_db()
+    user_name = typer.prompt("Enter your username")
+    """if user_name in users:
         typer.echo("Username already exists. Please choose a different username.")
-        raise typer.Exit()
+        raise typer.Exit()"""
     password = typer.prompt("Enter your Vault password", hide_input=True)
-    user = User(username, password)
-    users.append(username)
+    create_user(user_name, password)
 
 
 @app.command()
 def menu():
     menu_text = Text()
-
+    init_db()
     menu_text.append("Welcome to the Password Manager CLI!\n\n", style="bold cyan")
     menu_text.append("Please choose an option:\n\n")
     menu_text.append("1. Add a new password\n")
