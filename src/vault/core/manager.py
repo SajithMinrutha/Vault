@@ -5,16 +5,16 @@ from vault.database import *
 from .generator import generate
 
 
-def get_credentials(website):
+def get_entry(website):
     get_credential_by_website(website)
 
 
-def set_password(website, user_name, password):
+def create_entry(website, user_name, password):
 
     create_credential(website, user_name, password)
 
 
-def list_credentials():
+def list_entry():
     all_credentials = get_all_credentials()
     for credential in all_credentials:
         print(
@@ -22,16 +22,16 @@ def list_credentials():
         )
 
 
-def export_credentials():
+def export_entry():
     pass
 
 
-def edit_credentials(website):
-    pass
+def edit_entry(website, user_name, password):
+    edit_credential(website, user_name, password)
 
 
-def remove_credential(website):
-    removed = remove_credential(website)
+def remove_entry(website):
+    removed = delete_credential(website)
     if removed:
         print("Credential Removed")
     print("couldn't remove credential")

@@ -13,8 +13,14 @@ console = Console()
 
 
 @app.callback()
-def main():
-    init_db()  # check if the user available then change a variable to ask for the password only
+def main(ctx: typer.Context):
+    init_db()
+    if ctx.invoked_subcommand in ("init", "help", None):
+        return
+    if not check_user():
+        console.print("[bold red]Vault is not initialized![/bold red]")
+        console.print("Please run [bold cyan]vault init[/bold cyan] first.")
+        raise typer.Exit(code=1)
 
 
 @app.command()
@@ -32,6 +38,11 @@ def init():
 
     user_name = typer.prompt("Enter your Username")
     password = typer.prompt("Enter your Vault password", hide_input=True)
+    repeat_password = typer.prompt("Repeat your Vault password", hide_input=True)
+
+    if password != repeat_password:
+        typer.echo("Passwords do not match.")
+        raise typer.Exit()
 
     create_user(user_name, password)
 
@@ -71,22 +82,25 @@ def menu():
 @app.command()
 def add(website: str, user_name: str, password: str):
     """Add a new password to the vault"""
-    set_password(website, user_name, password)
+    create_credential(website, user_name, password)
 
 
 @app.command()
-def get():
+def get(website: str):
     """Get a password from the vault"""
+    get_entry(website)
 
 
 @app.command()
-def remove():
+def remove(website: str):
     """Remove a password from the vault"""
+    remove_entry(website)
 
 
 @app.command()
-def edit():
+def edit(website: str, user_name: str, password: str):
     """Edit an existing password in the vault"""
+    edit_entry(website, user_name, password)
 
 
 @app.command()

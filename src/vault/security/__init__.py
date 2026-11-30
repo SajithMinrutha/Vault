@@ -1,1 +1,1 @@
-from .hash import hash_password
+from .hash import hash_password, verify_hash

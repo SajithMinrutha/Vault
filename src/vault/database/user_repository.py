@@ -1,6 +1,6 @@
 from sqlalchemy import select
 
-from vault.security import hash_password
+from vault.security import hash_password, verify_hash
 
 from .connection import SessionLocal
 from .models import User
@@ -21,8 +21,9 @@ def check_user():
 
 def check_password(input_password):
     with SessionLocal() as session:
-        hashed_password = select(User.hashed_password).where(User.id == 1)
-        stored_password = session.scalar(hashed_password)
-        hash_check = hash_password(input_password)
-        if stored_password == hash_check:
-            return True
+        user = session.execute(select(User)).scalar_one_or_none()
+        if user is None:
+            return False
+        hashed_password = user.hashed_password
+
+        return verify_hash(input_password, hashed_password)

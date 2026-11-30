@@ -34,3 +34,17 @@ def delete_credential(website: str):
             return False
         session.delete(credential)
         return True
+
+
+def edit_credential(website: str, user_name: str, password: str):
+    with SessionLocal.begin() as session:
+        credential = session.execute(
+            select(Credential).where(Credential.website == website)
+        ).scalar_one_or_none()
+
+        if credential is None:
+            return False
+
+        credential.user_name = user_name
+        credential.encrypted_password = password
+        return True
