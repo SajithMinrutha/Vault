@@ -1,41 +1,46 @@
-from vault.database import create_credential
+import typer
+
+from vault.database import *
 
 from .generator import generate
 
 
-class Manager:
-    def __init__(self):
-        pass
+def get_credentials(website):
+    get_credential_by_website(website)
 
-    @staticmethod
-    def get_password():
-        pass
 
-    @staticmethod
-    def set_password(website, user_name, password):
+def set_password(website, user_name, password):
 
-        create_credential(website, user_name, password)
+    create_credential(website, user_name, password)
 
-    @staticmethod
-    def list_passwords():
-        pass
 
-    @staticmethod
-    def export_passwords():
-        pass
+def list_credentials():
+    all_credentials = get_all_credentials()
+    for credential in all_credentials:
+        print(
+            f"Website: {credential.website}, User Name: {credential.user_name}, Encrypted Password: {credential.encrypted_password}"
+        )
 
-    @staticmethod
-    def edit_password():
-        pass
 
-    @staticmethod
-    def remove_password():
-        pass
+def export_credentials():
+    pass
 
-    @staticmethod
-    def generate_password():
-        print(generate())
 
-    @staticmethod
-    def copy_password_to_clipboard():
-        pass
+def edit_credentials(website):
+    pass
+
+
+def remove_credential(website):
+    removed = remove_credential(website)
+    if removed:
+        print("Credential Removed")
+    print("couldn't remove credential")
+    raise typer.Exit()
+
+
+def generate_password():
+    print(generate())
+
+
+def copy_password_to_clipboard():
+    pass

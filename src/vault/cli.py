@@ -4,8 +4,9 @@ from rich.panel import Panel
 from rich.table import Table
 from rich.text import Text
 
-from .core import Manager, handle_menu_input
-from .database import create_user, init_db
+from .core import handle_menu_input
+from .core.manager import *
+from .database import check_user, create_user, init_db
 
 app = typer.Typer(help="Vault - Password Manager CLI Application")
 console = Console()
@@ -13,19 +14,28 @@ console = Console()
 
 @app.callback()
 def main():
-    init_db()
+    init_db()  # check if the user available then change a variable to ask for the password only
 
 
 @app.command()
 def init():
-    """Initialize the password vault"""
+    if check_user():
+        password = typer.prompt("Enter your Vault password", hide_input=True)
 
-    user_name = typer.prompt("Enter your username")
-    """if user_name in users:
-        typer.echo("Username already exists. Please choose a different username.")
-        raise typer.Exit()"""
+        if check_password(password):
+            typer.echo("Vault is already initialized.")
+        else:
+            typer.echo("Incorrect Vault password.")
+            raise typer.Exit()
+
+        raise typer.Exit()
+
+    user_name = typer.prompt("Enter your Username")
     password = typer.prompt("Enter your Vault password", hide_input=True)
+
     create_user(user_name, password)
+
+    typer.echo("Vault initialized successfully!")
 
 
 @app.command()
@@ -61,7 +71,7 @@ def menu():
 @app.command()
 def add(website: str, user_name: str, password: str):
     """Add a new password to the vault"""
-    Manager.set_password(website, user_name, password)
+    set_password(website, user_name, password)
 
 
 @app.command()

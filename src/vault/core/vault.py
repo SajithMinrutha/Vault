@@ -5,9 +5,6 @@ class Vault:
     def create_vault(self):
         pass
 
-    def remove_vault(self):
-        pass
-
     def remove_vault_password(self):
         pass
 

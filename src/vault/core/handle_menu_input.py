@@ -1,7 +1,7 @@
 import typer
 from rich import print
 
-from .manager import Manager
+from .manager import *
 
 
 def handle_menu_input(user_input):
@@ -9,19 +9,22 @@ def handle_menu_input(user_input):
         website = typer.prompt("Enter the website", type=str)
         user_name = typer.prompt("Enter the username", type=str)
         password = typer.prompt("Enter the password", hide_input=True)
-        Manager.set_password(website, user_name, password)
+        set_password(website, user_name, password)
     elif user_input == 2:
-    Manager.get_password()
+        website = typer.prompt("Enter the website", type=str)
+        get_credentials(website)
     elif user_input == 3:
-        Manager.remove_password()
+        website = typer.prompt("Enter the website", type=str)
+        delete_credential(website)
     elif user_input == 4:
-        Manager.edit_password()
+        website = typer.prompt("Enter the website", type=str)
+        edit_credentials(website)
     elif user_input == 5:
-        Manager.generate_password()
+        generate_password()
     elif user_input == 6:
-        Manager.list_passwords()
+        list_credentials()
     elif user_input == 7:
-        Manager.export_passwords()
+        export_credentials()
     elif user_input == 8:
         print("Exiting your vault. Goodbye!")
         raise typer.Exit()
