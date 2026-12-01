@@ -1,6 +1,7 @@
 import typer
 
 from vault.database import *
+from vault.utils import copy_to_clipboard
 
 from .generator import generate
 
@@ -39,8 +40,8 @@ def remove_entry(website):
 
 
 def generate_password():
-    print(generate())
+    password = generate()
+    copy_to_clipboard(password)
+    print(f"Generated Password: {password}")
 
-
-def copy_password_to_clipboard():
-    pass
+    return password

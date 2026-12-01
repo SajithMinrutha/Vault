@@ -9,13 +9,13 @@ def handle_menu_input(user_input):
         website = typer.prompt("Enter the website", type=str)
         user_name = typer.prompt("Enter the username", type=str)
         password = typer.prompt("Enter the password", hide_input=True)
-        create_credential(website, user_name, password)
+        create_entry(website, user_name, password)
     elif user_input == 2:
         website = typer.prompt("Enter the website", type=str)
         get_entry(website)
     elif user_input == 3:
         website = typer.prompt("Enter the website", type=str)
-        delete_credential(website)
+        remove_entry(website)
     elif user_input == 4:
         website = typer.prompt("Enter the website", type=str)
         user_name = typer.prompt("Enter the username", type=str)

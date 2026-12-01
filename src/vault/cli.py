@@ -1,4 +1,5 @@
 import typer
+from rich import print
 from rich.console import Console, Group
 from rich.panel import Panel
 from rich.table import Table
@@ -20,20 +21,21 @@ def main(ctx: typer.Context):
     if not check_user():
         console.print("[bold red]Vault is not initialized![/bold red]")
         console.print("Please run [bold cyan]vault init[/bold cyan] first.")
-        raise typer.Exit(code=1)
+        raise typer.Exit()
+    if ctx.invoked_subcommand not in (
+        "add",
+        "gen",
+    ):
+        password = typer.prompt("Enter your Vault password", hide_input=True)
+        if not check_password(password):
+            console.print("[bold red]Incorrect Vault password.[/bold red]")
+            raise typer.Exit()
 
 
 @app.command()
 def init():
     if check_user():
-        password = typer.prompt("Enter your Vault password", hide_input=True)
-
-        if check_password(password):
-            typer.echo("Vault is already initialized.")
-        else:
-            typer.echo("Incorrect Vault password.")
-            raise typer.Exit()
-
+        print("[bold red]Vault is already initialized.[/bold red]")
         raise typer.Exit()
 
     user_name = typer.prompt("Enter your Username")
@@ -41,12 +43,12 @@ def init():
     repeat_password = typer.prompt("Repeat your Vault password", hide_input=True)
 
     if password != repeat_password:
-        typer.echo("Passwords do not match.")
+        print("[bold red]Passwords do not match.[/bold red]")
         raise typer.Exit()
 
     create_user(user_name, password)
 
-    typer.echo("Vault initialized successfully!")
+    print("[bold green]Vault initialized successfully![/bold green]")
 
 
 @app.command()
@@ -167,6 +169,13 @@ def help():
 @app.command()
 def gen():
     """Generate a new random password"""
+    generate_password()
+
+
+@app.command()
+def list():
+    """List all stored passwords"""
+    list_entry()
 
 
 if __name__ == "__main__":
