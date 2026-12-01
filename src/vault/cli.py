@@ -84,7 +84,7 @@ def menu():
 @app.command()
 def add(website: str, user_name: str, password: str):
     """Add a new password to the vault"""
-    create_credential(website, user_name, password)
+    create_entry(website, user_name, password)
 
 
 @app.command()
