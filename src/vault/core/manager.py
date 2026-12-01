@@ -1,3 +1,5 @@
+import json
+
 import typer
 
 from vault.database import *
@@ -36,8 +38,22 @@ def list_entry():
         )
 
 
-def export_entry():
-    pass
+def export_entry(file_path="vault_export.json"):
+    all_credentials = get_all_credentials()
+    if not all_credentials:
+        print("No credentials to export.")
+        return
+    data = [
+        {
+            "website": c.website,
+            "user_name": c.user_name,
+            "password": get_decrypted_password(c),
+        }
+        for c in all_credentials
+    ]
+    with open(file_path, "w", encoding="utf-8") as f:
+        json.dump(data, f, indent=2)
+    print(f"Passwords exported to {file_path}.")
 
 
 def edit_entry(website, user_name, password):

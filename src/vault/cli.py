@@ -178,5 +178,11 @@ def list():
     list_entry()
 
 
+@app.command()
+def export():
+    """Export all stored passwords"""
+    export_entry()
+
+
 if __name__ == "__main__":
     app()
