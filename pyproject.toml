@@ -1,5 +1,5 @@
 [project]
-name = "password-manager"
+name = "vault"
 version = "0.1.0"
 description = "A CLI password manager for securely storing and managing login credentials"
 readme = "README.md"

@@ -37,7 +37,7 @@ uv tool install .
 If installed with `uv`:
 
 ```bash
-uv tool upgrade password-manager
+uv tool upgrade vault
 ```
 
 If installed with `pip`:
@@ -51,13 +51,13 @@ pip install --upgrade git+https://github.com/SajithMinrutha/Vault.git
 If installed with `uv`:
 
 ```bash
-uv tool uninstall password-manager
+uv tool uninstall vault
 ```
 
 If installed with `pip`:
 
 ```bash
-pip uninstall password-manager
+pip uninstall vault
 ```
 
 ## Usage
