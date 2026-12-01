@@ -1,32 +1,30 @@
 # Vault
 
-A CLI password manager for securely storing and managing login credentials.
+Vault is a CLI password manager for securely storing and managing login credentials.
 
 ## Features
 
-- Master password authentication hashed with **Argon2**
-- Credential encryption using **AES-256-GCM**, with the encryption key stored in your OS keyring
-- Interactive menu mode (`vault menu`) and direct CLI commands
-- Random 16-character password generator with automatic clipboard copy
-- Export stored credentials to JSON
+- Master password lock using Argon2 hashing
+- AES-256-GCM encryption with the key stored in your system keyring
+- Interactive menu and direct CLI commands
+- Random password generator with clipboard copy
+- Export credentials to JSON
 
-## Installation
+## Install
 
-### Using `uv` (Recommended — macOS & Windows)
-
-`uv` automatically handles Python 3.14 and installs `vault` globally in your terminal:
+Using `uv` (works on macOS and Windows):
 
 ```bash
 uv tool install git+https://github.com/SajithMinrutha/Vault.git
 ```
 
-### Using `pip` (Python 3.14+)
+Using `pip` (requires Python 3.14+):
 
 ```bash
 pip install git+https://github.com/SajithMinrutha/Vault.git
 ```
 
-### From a local clone
+Or from a local clone:
 
 ```bash
 git clone https://github.com/SajithMinrutha/Vault.git
@@ -34,40 +32,62 @@ cd Vault
 uv tool install .
 ```
 
-After installing, verify it works from any terminal:
+## Update
+
+If installed with `uv`:
 
 ```bash
-vault --help
+uv tool upgrade password-manager
+```
+
+If installed with `pip`:
+
+```bash
+pip install --upgrade git+https://github.com/SajithMinrutha/Vault.git
+```
+
+## Uninstall
+
+If installed with `uv`:
+
+```bash
+uv tool uninstall password-manager
+```
+
+If installed with `pip`:
+
+```bash
+pip uninstall password-manager
 ```
 
 ## Usage
 
-Initialize your vault first:
+Initialize the vault first:
 
 ```bash
 vault init
 ```
 
-Launch the interactive menu:
+Open the interactive menu:
 
 ```bash
 vault menu
 ```
 
-Or run commands directly:
+Or use the commands directly:
 
 ```bash
-vault add <website> <username> <password>   # Add a new credential
-vault get <website>                         # Get password and copy to clipboard
-vault list                                  # List all stored credentials
-vault edit <website> <username> <password>  # Update an existing credential
-vault remove <website>                      # Remove a credential
-vault gen                                   # Generate a random password
-vault export                                # Export credentials to vault_export.json
-vault help                                  # Show command summary
+vault add <website> <username> <password>
+vault get <website>
+vault list
+vault edit <website> <username> <password>
+vault remove <website>
+vault gen
+vault export
+vault help
 ```
 
-## Development & Testing
+## Tests
 
 ```bash
 uv sync
